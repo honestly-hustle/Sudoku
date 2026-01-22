@@ -1,0 +1,131 @@
+/* ---------- RESET ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Ubuntu, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0b1220, #020617);
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+/* ---------- TITLE ---------- */
+.title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  margin-bottom: 24px;
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+.game-container {
+  display: flex;
+  justify-content: center;
+}
+
+.sudoku-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- SUDOKU BOARD ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 48px);
+  grid-template-rows: repeat(9, 48px);
+  background: #111827;
+  border: 4px solid #e5e7eb;
+}
+
+/* ---------- CELL ---------- */
+.tile {
+  width: 48px;
+  height: 48px;
+  background: #f9fafb;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: 1px solid #cbd5f5;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tile:hover {
+  background: #e0e7ff;
+}
+
+/* ---------- 3x3 GRID LINES ---------- */
+.game-bottom-tile {
+  border-bottom: 3px solid #111827;
+}
+
+.game-right-tile {
+  border-right: 3px solid #111827;
+}
+
+/* ---------- NUMBER BOARD ---------- */
+.numbers {
+  display: flex;
+  justify-content: space-between;
+  width: 432px; /* EXACT board width (9 × 48px) */
+}
+
+/* ---------- NUMBER BUTTON ---------- */
+.numbers-tile {
+  width: 44px;
+  height: 44px;
+  background: #1f2933;
+  color: #e5e7eb;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid #374151;
+  transition: all 0.15s ease;
+}
+
+.numbers-tile:hover {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: white;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+  .board {
+    grid-template-columns: repeat(9, 36px);
+    grid-template-rows: repeat(9, 36px);
+  }
+
+  .tile {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .numbers {
+    width: 324px; /* 9 × 36px */
+  }
+
+  .numbers-tile {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+}
