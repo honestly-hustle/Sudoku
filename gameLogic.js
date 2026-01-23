@@ -1,4 +1,4 @@
-import { BLANK_CELL , NUM_ROWS , SQRT_N } from "./constants";
+import { BLANK_CELL , NUM_ROWS , SQRT_N } from "./constants.js";
 
 const gameBoard = [];
 
@@ -44,9 +44,13 @@ function usedInBox(startRow, startCol, num) {
 
 function isPlaceable(row, col, num) {
     return (
-        !usedInROw(row, num) &&
+        !usedInRow(row, num) &&
         !usedInCol(col, num) &&
-        !usedInBox(row - (row % SQRT_N),col - (col % SQRT_N), num) 
+        !usedInBox(
+          row - (row % SQRT_N),
+          col - (col % SQRT_N),
+          num
+        )
     );
 }
 
@@ -112,28 +116,28 @@ function fillRemainingCells(i, j) {
     return false;
 }
 
-export function removeKElements ( k , gameBoard) {
-    let filled = 0;
-    gameBoard = JSON.parse(JSON.stringify(gameBoard));
-    
-    while ( filled < k ) {
-        let rowIndex = generateRandom(NUM_ROWS) - 1;
-        let colIndex = generateRandom(NUM_ROWS) - 1;
+export function removeKElements(k, board) {
+    let removed = 0;
 
-        if (gameBoard[rowIndex][colIndex]) {
-            gameBoard[rowIndex][colIndex] = BLANK_CELL;
-            filled++;
+    while (removed < k) {
+        const row = generateRandom(NUM_ROWS) - 1;
+        const col = generateRandom(NUM_ROWS) - 1;
+
+        if (board[row][col] !== 0) {
+            board[row][col] = 0;
+            removed++;
         }
     }
-    return gameBoard;
+    return board;
 }
+
 
 export default function newGame() {
     creategameBoard();
     generateDiagonal();
-    fillRemainingCells(0 , 3);
+    fillRemainingCells(0, SQRT_N);
 
-    return gameBoard;
+    return gameBoard.map(row => [...row]); // protect solution
 }
 
 

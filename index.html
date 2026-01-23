@@ -1,21 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUDOKU</title>
-    <link rel="stylesheet" href="style.css" />
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-    <div class="title">SUDOKU</div>
-     <div class="game-container">
-      <div class="sudoku-grid">
-        <div class="board"></div>
-        <div class="numbers"></div>
-      </div>
 
-    <div></div>
-    <script src="script.js" type="module"></script>
+<body>
+  <div class="title">SUDOKU</div>
+
+  <div class="game-container">
+    <div class="sudoku-grid">
+      <div class="board" role="grid"></div>
+      <div class="numbers" role="group" aria-label="Number selection"></div>
+    </div>
+
+    <div class="game-options">
+      <button class="new-game-btn">New Game</button>
+      <button class="restart-same-game">Restart Game</button>
+    </div>
+  </div>
+
+  <div class="game-done" style="display: none;">
+    <h1>Congratulations 🎉</h1>
+    <h2>You completed the Sudoku board</h2>
+
+    <div class="game-options">
+      <button class="new-game-btn">New Game</button>
+      <button class="restart-same-game">Restart Game</button>
+    </div>
+  </div>
+
+  <script src="script.js" type="module"></script>
 </body>
 </html>
