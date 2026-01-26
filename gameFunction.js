@@ -1,5 +1,6 @@
 import { getGameBoard } from "./createNewGame.js";
 import { checkIfWon } from "./checkWin.js";
+import { getUserBoard, setUserBoard } from "./localStorage.js";
 
 /* ===== STATE ===== */
 let selectedTile = null;
@@ -153,4 +154,19 @@ export const resetMistakes = () => {
     t.removeAttribute("data-mistake")
   );
 };
-export const getSelectedTile = () => selectedTile;
+
+export const clearSelectedCell = () => {
+  if (!selectedTile) return;
+  if (selectedTile.classList.contains("fixed")) return;
+
+  const [r, c] = selectedTile.id.split("-").map(n => n - 1);
+  const userBoard = getUserBoard();
+  
+  selectedTile.textContent = "";
+  selectedTile.classList.remove("wrong-ans", "wrong-active-ans");
+
+  userBoard[r][c] = 0;
+  setUserBoard(userBoard);
+};
+
+  export const getSelectedTile = () => selectedTile;

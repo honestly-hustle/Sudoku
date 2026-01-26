@@ -1,13 +1,15 @@
 import createNewGame from "./createNewGame.js";
-import { initGameFunction } from "./gameFunction.js";
+import {
+  initGameFunction,
+  resetMistakes,
+  getSelectedTile,
+  gameTileClicked,
+  numberTileClicked,
+  clearSelectedCell
+} from "./gameFunction.js";
 import { resetTimer, startTimer } from "./timer.js";
-import { gameTileClicked, numberTileClicked } from "./gameFunction.js";
-import { resetMistakes } from "./gameFunction.js";
 import { getGameFromLocalStorage, getUserBoard } from "./localStorage.js";
-import { giveHint } from "./gameFunction.js";
 import { useHint, resetHints } from "./hintManager.js";
-
-
 
 const addEventListeners = () => {
   const newGameBtns = document.querySelectorAll(".new-game-btn");
@@ -16,20 +18,18 @@ const addEventListeners = () => {
   const sudokuBoard = document.querySelector(".board");
   const hintBtn = document.querySelector(".hint-btn");
 
-  newGameBtns.forEach(btn => {
+  newGameBtns.forEach((btn) => {
     btn.onclick = () => {
       createNewGame(true);
       initGameFunction();
       resetTimer();
       startTimer();
-     initGameFunction();
-resetMistakes();
-
-
+      initGameFunction();
+      resetMistakes();
     };
   });
 
-  restartBtns.forEach(btn => {
+  restartBtns.forEach((btn) => {
     btn.onclick = () => {
       const saved = getGameFromLocalStorage();
       const userBoard = getUserBoard();
@@ -46,7 +46,7 @@ resetMistakes();
           if (emptyGameBoard[i][j] !== 0) {
             tile.textContent = emptyGameBoard[i][j];
             tile.classList.add("fixed");
-          } 
+          }
           // user-entered cells (cleared on restart)
           else {
             tile.textContent = "";
@@ -61,10 +61,9 @@ resetMistakes();
       initGameFunction(); // re-freezes solution
       resetTimer();
       startTimer();
-      resetHints(); 
+      resetHints();
     };
   });
-
 
   numberBoard.onclick = (e) => {
     if (e.target.classList.contains("numbers-tile")) {
@@ -73,14 +72,34 @@ resetMistakes();
   };
 
   sudokuBoard.onclick = (e) => {
-    console.log("TILE CLICKED")
-    console.log(e)
+    console.log("TILE CLICKED");
+    console.log(e);
     if (e.target.classList.contains("game-board-tile")) {
       gameTileClicked(e.target.id);
     }
   };
 
   if (hintBtn) hintBtn.onclick = useHint;
+
+  document.addEventListener("keydown", (e) => {
+    const tile = getSelectedTile();
+    if (!tile) return;
+
+    // ignore input on fixed / hint cells
+    if (tile.classList.contains("fixed")) return;
+
+    const key = e.key;
+
+    // numbers 1–9
+    if (key >= "1" && key <= "9") {
+      numberTileClicked(Number(key));
+    }
+
+    // clear cell
+    if (key === "Backspace" || key === "Delete" || key === "0") {
+      clearSelectedCell();
+    }
+  });
 };
 
 export default addEventListeners;
