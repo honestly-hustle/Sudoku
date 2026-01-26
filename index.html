@@ -8,7 +8,11 @@
 </head>
 
 <body>
-  <div class="title">SUDOKU</div>
+ <div class="title">SUDOKU</div>
+<div class="timer" id="timer">00:00</div>
+<div class="mistakes" id="mistakes">Mistakes: 0 / 3</div>
+
+
 
   <div class="game-container">
     <div class="sudoku-grid">
@@ -26,10 +30,13 @@
     <h1>Congratulations 🎉</h1>
     <h2>You completed the Sudoku board</h2>
 
-    <div class="game-options">
-      <button class="new-game-btn">New Game</button>
-      <button class="restart-same-game">Restart Game</button>
-    </div>
+   <div class="game-options">
+  <button class="new-game-btn">New Game</button>
+  <button class="restart-same-game">Restart Game</button>
+<button class="hint-btn">Hint</button>
+
+</div>
+
   </div>
 
   <script src="script.js" type="module"></script>

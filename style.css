@@ -28,37 +28,39 @@ body {
 /* ---------- MAIN LAYOUT ---------- */
 .game-container {
   display: flex;
-  justify-content: center;
+  gap: 24px;
+  align-items: flex-start;
 }
 
 .sudoku-grid {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* ---------- SUDOKU BOARD ---------- */
 .board {
+  --cell-size: 60px;
   display: grid;
-  grid-template-columns: repeat(9, 48px);
-  grid-template-rows: repeat(9, 48px);
+  grid-template-columns: repeat(9, var(--cell-size));
+  grid-template-rows: repeat(9, var(--cell-size));
   background: #111827;
   border: 4px solid #e5e7eb;
 }
 
 /* ---------- CELL ---------- */
 .tile {
-  width: 48px;
-  height: 48px;
+  width: var(--cell-size);
+  height: var(--cell-size);
   background: #f9fafb;
   color: #111827;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: 600;
-  border: 1px solid #cbd5f5;
+  border: 1px solid #c7d2fe;
   cursor: pointer;
   user-select: none;
 }
@@ -68,23 +70,33 @@ body {
 }
 
 /* ---------- 3x3 GRID LINES ---------- */
-.game-bottom-tile {
-  border-bottom: 3px solid #111827;
+.game-right-tile {
+  border-right: 3px solid #111827 !important;
 }
 
-.game-right-tile {
-  border-right: 3px solid #111827;
+.game-bottom-tile {
+  border-bottom: 3px solid #111827 !important;
+}
+
+/* ---------- FIXED CELLS ---------- */
+.tile.fixed {
+  background: #e5e7eb;
+  color: #020617;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.tile.fixed:hover {
+  background: #e5e7eb;
 }
 
 /* ---------- NUMBER BOARD ---------- */
 .numbers {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
-  gap: 4px;
+  gap: 6px;
 }
 
-
-/* ---------- NUMBER BUTTON ---------- */
 .numbers-tile {
   width: 44px;
   height: 44px;
@@ -107,38 +119,58 @@ body {
   color: white;
 }
 
-/* ---------- MOBILE ---------- */
-@media (max-width: 600px) {
-  .board {
-    grid-template-columns: repeat(9, 36px);
-    grid-template-rows: repeat(9, 36px);
-  }
-
-  .tile {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-  }
-
-  .numbers {
-    width: 324px; /* 9 × 36px */
-  }
-
-  .numbers-tile {
-    width: 34px;
-    height: 34px;
-    font-size: 0.95rem;
-  }
+/* ---------- GAME OPTIONS ---------- */
+.game-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-/* ---------- GAME STATES ---------- */
 
-/* Active selected cell */
+.game-options button {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.game-options button:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.hint-btn {
+  background: #22c55e;
+}
+
+.hint-btn:hover {
+  background: #16a34a;
+}
+
+/* ---------- ACTIVE CELL ---------- */
 .tile.active {
   background: #a5b4fc;
   outline: 2px solid #6366f1;
+  color: #111827;
 }
 
-/* Wrong answer */
+/* ---------- ROW + COLUMN HIGHLIGHT ---------- */
+.tile.highlight {
+  background: #e0e7ff;
+}
+
+/* ---------- SAME NUMBER HIGHLIGHT ---------- */
+.tile.same-number {
+  background: #fde68a;
+  color: #92400e;
+  font-weight: 700;
+}
+
+/* ---------- WRONG ANSWER ---------- */
 .tile.wrong-ans {
   background: #fecaca;
   color: #7f1d1d;
@@ -148,7 +180,7 @@ body {
   outline: 2px solid #dc2626;
 }
 
-/* Correct user input */
+/* ---------- CORRECT USER INPUT ---------- */
 .tile.user-input-correct-ans {
   background: #dcfce7;
   color: #166534;
@@ -156,7 +188,63 @@ body {
   cursor: not-allowed;
 }
 
-/* Disable hover on fixed cells */
 .tile.user-input-correct-ans:hover {
   background: #dcfce7;
 }
+
+/* ---------- HINT ---------- */
+.tile.hint {
+  background: #22c55e !important;
+  color: white !important;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px #16a34a;
+  cursor: not-allowed;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+  .board {
+    --cell-size: 36px;
+  }
+
+  .tile {
+    font-size: 1rem;
+  }
+
+  .numbers-tile {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Row + column highlight */
+.tile.highlight {
+  background: #e0e7ff;
+}
+
+/* Selected cell stronger */
+.tile.active {
+  background: #a5b4fc !important;
+  outline: 2px solid #6366f1;
+}
+
+/* ---------- TIMER ---------- */
+.timer {
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #a5b4fc;
+}
+
+/* ---------- MISTAKES ---------- */
+.mistakes {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fca5a5;
+  letter-spacing: 0.05em;
+}
+
+

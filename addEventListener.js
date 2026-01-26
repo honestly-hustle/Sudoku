@@ -1,38 +1,58 @@
 import createNewGame from "./createNewGame.js";
-import {
-  gameTileClicked,
-  numberTileClicked
-} from "./gameFunction.js";
+import { initGameFunction } from "./gameFunction.js";
+import { resetTimer, startTimer } from "./timer.js";
+import { gameTileClicked, numberTileClicked, giveHint } from "./gameFunction.js";
+import { resetMistakes } from "./gameFunction.js";
+
 
 const addEventListeners = () => {
   const newGameBtns = document.querySelectorAll(".new-game-btn");
   const restartBtns = document.querySelectorAll(".restart-same-game");
   const numberBoard = document.querySelector(".numbers");
   const sudokuBoard = document.querySelector(".board");
+  const hintBtn = document.querySelector(".hint-btn");
 
-  newGameBtns.forEach(btn =>
-    btn.onclick = () => createNewGame(true)
-  );
+  newGameBtns.forEach(btn => {
+    btn.onclick = () => {
+      createNewGame(true);
+      initGameFunction();
+      resetTimer();
+      startTimer();
+     initGameFunction();
+resetMistakes();
 
-  restartBtns.forEach(btn =>
-    btn.onclick = () => createNewGame(false)
-  );
 
-  // Number selection (delegation)
+    };
+  });
+
+  restartBtns.forEach(btn => {
+    btn.onclick = () => {
+      createNewGame(false);
+      initGameFunction();
+      resetTimer();
+      startTimer();
+      initGameFunction();
+resetMistakes();
+
+
+    };
+  });
+
   numberBoard.onclick = (e) => {
-    const tile = e.target;
-    if (!tile.classList.contains("numbers-tile")) return;
-
-    numberTileClicked(Number(tile.innerText));
+    if (e.target.classList.contains("numbers-tile")) {
+      numberTileClicked(Number(e.target.innerText));
+    }
   };
 
-  // Board cell selection (delegation)
   sudokuBoard.onclick = (e) => {
-    const tile = e.target;
-    if (!tile.classList.contains("game-board-tile")) return;
-
-    gameTileClicked(tile.id);
+    console.log("TILE CLICKED")
+    console.log(e)
+    if (e.target.classList.contains("game-board-tile")) {
+      gameTileClicked(e.target.id);
+    }
   };
+
+  if (hintBtn) hintBtn.onclick = giveHint;
 };
 
 export default addEventListeners;

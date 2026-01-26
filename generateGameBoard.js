@@ -1,43 +1,38 @@
-import createNewGame from "./createNewGame.js";
 import { NUM_ROWS, SQRT_N } from "./constants.js";
 
+export function generateBoard() {
+  console.log("generateBoard() CALLED");
+  const sudokuBoard = document.querySelector(".board");
+  const numberBoard = document.querySelector(".numbers");
 
-const sudokuBoard = document.querySelector(".board");
-const numberBoard = document.querySelector(".numbers");
-
-function generateNumberBoard() {
-  numberBoard.innerHTML = "";
-
-  for (let i = 0; i < NUM_ROWS; i++) {
-    const numberTile = document.createElement("div");
-    numberTile.id = i + 1;
-    numberTile.classList.add("tile", "numbers-tile");
-    numberTile.innerText = i + 1;
-    numberBoard.appendChild(numberTile);
+  if (!sudokuBoard || !numberBoard) {
+    console.error("Board or numbers container not found");
+    return;
   }
-}
 
-function generateGameBoard() {
+  // ---------- GAME BOARD ----------
   sudokuBoard.innerHTML = "";
 
   for (let i = 0; i < NUM_ROWS; i++) {
     for (let j = 0; j < NUM_ROWS; j++) {
-      const gameTile = document.createElement("div");
-      gameTile.id = `${i + 1}-${j + 1}`;
-      gameTile.classList.add("tile", "game-board-tile");
+      const tile = document.createElement("div");
+      tile.id = `${i + 1}-${j + 1}`;
+      tile.classList.add("tile", "game-board-tile");
 
-      if ((i + 1) % SQRT_N === 0) gameTile.classList.add("game-bottom-tile");
-      if ((j + 1) % SQRT_N === 0) gameTile.classList.add("game-right-tile");
+      if ((i + 1) % SQRT_N === 0) tile.classList.add("game-bottom-tile");
+      if ((j + 1) % SQRT_N === 0) tile.classList.add("game-right-tile");
 
-      sudokuBoard.appendChild(gameTile);
+      sudokuBoard.appendChild(tile);
     }
   }
-}
 
-export function generateBoard() {
-  if (!sudokuBoard || !numberBoard) return;
+  // ---------- NUMBER BOARD ----------
+  numberBoard.innerHTML = "";
 
-  generateNumberBoard();
-  generateGameBoard();
-  createNewGame(true);
+  for (let i = 1; i <= 9; i++) {
+    const btn = document.createElement("div");
+    btn.classList.add("numbers-tile");
+    btn.textContent = i;
+    numberBoard.appendChild(btn);
+  }
 }

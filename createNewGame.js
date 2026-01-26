@@ -1,38 +1,34 @@
 import newGame, { removeKElements } from "./gameLogic.js";
 import { NUM_ROWS } from "./constants.js";
-import { getGameFromLocalStorage, setGameInLocalStorage } from "./localStorage.js";
-
-
+import { initGameFunction } from "./gameFunction.js";
 
 
 let gameBoard, emptyGameBoard;
 
-const createNewGame = (isNewGame) => {
-  const items = getGameFromLocalStorage();
-
-  if (!isNewGame && items?.gameBoard && items?.emptyGameBoard) {
-    gameBoard = items.gameBoard;
-    emptyGameBoard = items.emptyGameBoard;
-  } else {
-    gameBoard = newGame();
-    emptyGameBoard = removeKElements(
-      40,
-      gameBoard.map(row => [...row])
-    );
-    setGameInLocalStorage(emptyGameBoard, gameBoard);
-  }
+const createNewGame = () => {
+  gameBoard = newGame();
+  console.log("GAME BORD", gameBoard  )
+  emptyGameBoard = removeKElements(40, gameBoard);
 
   for (let i = 0; i < NUM_ROWS; i++) {
     for (let j = 0; j < NUM_ROWS; j++) {
       const tile = document.getElementById(`${i + 1}-${j + 1}`);
-      if (!tile) continue;
+      tile.className = "tile game-board-tile";
 
-      tile.innerText =
-        emptyGameBoard[i][j] === 0 ? "" : emptyGameBoard[i][j];
-      tile.classList.remove("wrong-active-ans");
+      if (emptyGameBoard[i][j] !== 0) {
+        tile.textContent = emptyGameBoard[i][j];
+        tile.classList.add("fixed");
+      } else {
+        tile.textContent = "";
+      }
+
+      if ((i + 1) % 3 === 0) tile.classList.add("game-bottom-tile");
+      if ((j + 1) % 3 === 0) tile.classList.add("game-right-tile");
     }
   }
 
+
+initGameFunction();
   return gameBoard;
 };
 

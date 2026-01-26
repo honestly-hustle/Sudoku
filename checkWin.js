@@ -1,8 +1,7 @@
 import { NUM_ROWS } from "./constants.js";
 import { getGameBoard } from "./createNewGame.js";
 import { getUserBoard } from "./localStorage.js"; // or wherever current board is stored
-
-
+import { stopTimer } from "./timer.js";
 
 
 export const checkIfWon = () => {
@@ -22,6 +21,12 @@ export const checkIfWon = () => {
 };
 
 const gameCompleted = () => {
-  document.querySelector(".game-container").style.display = "none";
-  document.querySelector(".game-done").style.display = "block";
+  stopTimer();
+
+  const gameContainer = document.querySelector(".game-container");
+  gameContainer.style.display = "none";
+
+  const gameDone = document.querySelector(".game-done");
+  gameDone.style.display = "block";
 };
+
