@@ -1,7 +1,6 @@
 import { NUM_ROWS, SQRT_N } from "./constants.js";
 
 export function generateBoard() {
-  console.log("generateBoard() CALLED");
   const sudokuBoard = document.querySelector(".board");
   const numberBoard = document.querySelector(".numbers");
 

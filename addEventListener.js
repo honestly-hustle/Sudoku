@@ -73,8 +73,6 @@ const addEventListeners = () => {
   };
 
   sudokuBoard.onclick = (e) => {
-    console.log("TILE CLICKED");
-    console.log(e);
     if (e.target.classList.contains("game-board-tile")) {
       gameTileClicked(e.target.id);
     }

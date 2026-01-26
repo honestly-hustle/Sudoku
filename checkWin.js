@@ -1,12 +1,13 @@
 import { NUM_ROWS } from "./constants.js";
 import { getGameBoard } from "./createNewGame.js";
-import { getUserBoard } from "./localStorage.js"; // or wherever current board is stored
+import { getUserBoard } from "./localStorage.js";
 import { stopTimer } from "./timer.js";
-
 
 export const checkIfWon = () => {
   const solution = getGameBoard();
   const userBoard = getUserBoard();
+
+  if (!solution || !userBoard) return false;
 
   for (let i = 0; i < NUM_ROWS; i++) {
     for (let j = 0; j < NUM_ROWS; j++) {
@@ -23,10 +24,12 @@ export const checkIfWon = () => {
 const gameCompleted = () => {
   stopTimer();
 
-  const gameContainer = document.querySelector(".game-container");
-  gameContainer.style.display = "none";
+  // lock board
+  document.querySelectorAll(".game-board-tile").forEach((tile) => {
+    tile.classList.add("user-input-correct-ans");
+  });
 
-  const gameDone = document.querySelector(".game-done");
-  gameDone.style.display = "block";
+  // SHOW OVERLAY (FIXED CLASS)
+  const overlay = document.querySelector(".game-done");
+  if (overlay) overlay.style.display = "flex";
 };
-
