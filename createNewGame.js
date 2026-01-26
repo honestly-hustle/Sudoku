@@ -8,14 +8,11 @@ let gameBoard, emptyGameBoard;
 
 const createNewGame = () => {
   gameBoard = newGame();
-
-  // IMPORTANT: real difficulty
   emptyGameBoard = removeKElements(40, gameBoard);
 
   setGameInLocalStorage(emptyGameBoard, gameBoard);
   setUserBoard(JSON.parse(JSON.stringify(emptyGameBoard)));
 
-  // hide win overlay
   const overlay = document.querySelector(".game-done");
   if (overlay) overlay.style.display = "none";
 
@@ -38,8 +35,6 @@ const createNewGame = () => {
 
   resetHints();
   initGameFunction();
-
-  return gameBoard;
 };
 
 export default createNewGame;

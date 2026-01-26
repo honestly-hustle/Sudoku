@@ -6,6 +6,7 @@ import { setUserBoard } from "./localStorage.js";
 let selectedTile = null;
 let solution = null;
 let mistakes = 0;
+let isGameOver = false;
 
 const MAX_MISTAKES = 3;
 const mistakesEl = document.getElementById("mistakes");
@@ -14,15 +15,14 @@ const mistakesEl = document.getElementById("mistakes");
 export const initGameFunction = () => {
   solution = JSON.parse(JSON.stringify(getGameBoard()));
   mistakes = 0;
+  isGameOver = false;
   updateMistakesUI();
   syncUserBoardFromDOM();
 };
 
 /* ===== HELPERS ===== */
 const updateMistakesUI = () => {
-  if (mistakesEl) {
-    mistakesEl.textContent = `Mistakes: ${mistakes} / ${MAX_MISTAKES}`;
-  }
+  mistakesEl.textContent = `Mistakes: ${mistakes} / ${MAX_MISTAKES}`;
 };
 
 const syncUserBoardFromDOM = () => {
@@ -37,59 +37,59 @@ const syncUserBoardFromDOM = () => {
 
 /* ===== TILE CLICK ===== */
 export const gameTileClicked = (id) => {
+  if (isGameOver) return;
+
   const tile = document.getElementById(id);
   if (!tile) return;
 
-  document.querySelectorAll(".tile").forEach((t) =>
+  document.querySelectorAll(".tile").forEach(t =>
     t.classList.remove("active", "highlight", "same-number")
   );
 
-  tile.classList.add("active");
   selectedTile = tile;
+  tile.classList.add("active");
 
-  const [r, c] = id.split("-").map((n) => n - 1);
-  highlight(r, c, tile.textContent);
-};
+  const [r, c] = id.split("-").map(n => n - 1);
 
-const highlight = (row, col, value) => {
-  document.querySelectorAll(".game-board-tile").forEach((tile) => {
-    const [r, c] = tile.id.split("-").map((n) => n - 1);
+  document.querySelectorAll(".game-board-tile").forEach(t => {
+    const [tr, tc] = t.id.split("-").map(n => n - 1);
     if (
-      r === row ||
-      c === col ||
-      (Math.floor(r / 3) === Math.floor(row / 3) &&
-        Math.floor(c / 3) === Math.floor(col / 3))
+      tr === r ||
+      tc === c ||
+      (Math.floor(tr / 3) === Math.floor(r / 3) &&
+        Math.floor(tc / 3) === Math.floor(c / 3))
     ) {
-      tile.classList.add("highlight");
+      t.classList.add("highlight");
     }
-    if (value && tile.textContent === value) {
-      tile.classList.add("same-number");
+    if (tile.textContent && t.textContent === tile.textContent) {
+      t.classList.add("same-number");
     }
   });
 };
 
 /* ===== NUMBER INPUT ===== */
 export const numberTileClicked = (num) => {
-  if (!selectedTile || !solution) return;
+  if (isGameOver || !selectedTile || !solution) return;
 
   if (
     selectedTile.classList.contains("fixed") ||
     selectedTile.classList.contains("hint") ||
     selectedTile.classList.contains("user-input-correct-ans")
-  )
-    return;
+  ) return;
 
+  const [r, c] = selectedTile.id.split("-").map(n => n - 1);
   const value = Number(num);
-  const [r, c] = selectedTile.id.split("-").map((n) => n - 1);
 
   selectedTile.classList.remove("wrong-ans", "wrong-active-ans");
 
   if (solution[r][c] === value) {
     selectedTile.textContent = value;
     selectedTile.classList.add("user-input-correct-ans");
+    selectedTile.removeAttribute("data-mistake");
   } else {
     selectedTile.textContent = value;
     selectedTile.classList.add("wrong-ans", "wrong-active-ans");
+
     if (!selectedTile.dataset.mistake) {
       selectedTile.dataset.mistake = "true";
       mistakes++;
@@ -98,23 +98,33 @@ export const numberTileClicked = (num) => {
   }
 
   syncUserBoardFromDOM();
+
+  if (mistakes >= MAX_MISTAKES) {
+    isGameOver = true;
+    alert("Game Over — too many mistakes");
+
+    document.querySelectorAll(".game-board-tile").forEach(tile =>
+      tile.classList.add("user-input-correct-ans")
+    );
+    return;
+  }
+
   checkIfWon();
 };
 
 /* ===== DELETE ===== */
 export const clearSelectedCell = () => {
   if (
+    isGameOver ||
     !selectedTile ||
     selectedTile.classList.contains("fixed") ||
     selectedTile.classList.contains("hint") ||
     selectedTile.classList.contains("user-input-correct-ans")
-  )
-    return;
+  ) return;
 
   selectedTile.textContent = "";
   selectedTile.classList.remove("wrong-ans", "wrong-active-ans");
   selectedTile.removeAttribute("data-mistake");
-
   syncUserBoardFromDOM();
 };
 
@@ -125,3 +135,4 @@ export const resetMistakes = () => {
 };
 
 export const getSelectedTile = () => selectedTile;
+export const isGameOverState = () => isGameOver;
