@@ -153,3 +153,4 @@ export const resetMistakes = () => {
     t.removeAttribute("data-mistake")
   );
 };
+export const getSelectedTile = () => selectedTile;

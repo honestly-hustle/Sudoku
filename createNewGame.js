@@ -2,6 +2,8 @@ import newGame, { removeKElements } from "./gameLogic.js";
 import { NUM_ROWS } from "./constants.js";
 import { initGameFunction } from "./gameFunction.js";
 import { setGameInLocalStorage, setUserBoard } from "./localStorage.js";
+import { resetHints } from "./hintManager.js";
+
 
 
 let gameBoard, emptyGameBoard;
@@ -31,8 +33,8 @@ const createNewGame = () => {
     }
   }
 
-
-initGameFunction();
+  resetHints();
+  initGameFunction();
   return gameBoard;
 };
 

@@ -1,9 +1,12 @@
 import createNewGame from "./createNewGame.js";
 import { initGameFunction } from "./gameFunction.js";
 import { resetTimer, startTimer } from "./timer.js";
-import { gameTileClicked, numberTileClicked, giveHint } from "./gameFunction.js";
+import { gameTileClicked, numberTileClicked } from "./gameFunction.js";
 import { resetMistakes } from "./gameFunction.js";
 import { getGameFromLocalStorage, getUserBoard } from "./localStorage.js";
+import { giveHint } from "./gameFunction.js";
+import { useHint, resetHints } from "./hintManager.js";
+
 
 
 const addEventListeners = () => {
@@ -58,6 +61,7 @@ resetMistakes();
       initGameFunction(); // re-freezes solution
       resetTimer();
       startTimer();
+      resetHints(); 
     };
   });
 
@@ -76,7 +80,7 @@ resetMistakes();
     }
   };
 
-  if (hintBtn) hintBtn.onclick = giveHint;
+  if (hintBtn) hintBtn.onclick = useHint;
 };
 
 export default addEventListeners;
