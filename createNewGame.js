@@ -1,6 +1,7 @@
 import newGame, { removeKElements } from "./gameLogic.js";
 import { NUM_ROWS } from "./constants.js";
 import { initGameFunction } from "./gameFunction.js";
+import { setGameInLocalStorage, setUserBoard } from "./localStorage.js";
 
 
 let gameBoard, emptyGameBoard;
@@ -9,6 +10,9 @@ const createNewGame = () => {
   gameBoard = newGame();
   console.log("GAME BORD", gameBoard  )
   emptyGameBoard = removeKElements(40, gameBoard);
+
+  setGameInLocalStorage(emptyGameBoard, gameBoard);
+  setUserBoard(JSON.parse(JSON.stringify(emptyGameBoard)));
 
   for (let i = 0; i < NUM_ROWS; i++) {
     for (let j = 0; j < NUM_ROWS; j++) {

@@ -3,6 +3,7 @@ import { initGameFunction } from "./gameFunction.js";
 import { resetTimer, startTimer } from "./timer.js";
 import { gameTileClicked, numberTileClicked, giveHint } from "./gameFunction.js";
 import { resetMistakes } from "./gameFunction.js";
+import { getGameFromLocalStorage, getUserBoard } from "./localStorage.js";
 
 
 const addEventListeners = () => {
@@ -27,16 +28,39 @@ resetMistakes();
 
   restartBtns.forEach(btn => {
     btn.onclick = () => {
-      createNewGame(false);
-      initGameFunction();
+      const saved = getGameFromLocalStorage();
+      const userBoard = getUserBoard();
+      if (!saved || !userBoard) return;
+
+      const { emptyGameBoard } = saved;
+
+      for (let i = 0; i < 9; i++) {
+        for (let j = 0; j < 9; j++) {
+          const tile = document.getElementById(`${i + 1}-${j + 1}`);
+          tile.className = "tile game-board-tile";
+
+          // fixed cells (original puzzle)
+          if (emptyGameBoard[i][j] !== 0) {
+            tile.textContent = emptyGameBoard[i][j];
+            tile.classList.add("fixed");
+          } 
+          // user-entered cells (cleared on restart)
+          else {
+            tile.textContent = "";
+          }
+
+          if ((i + 1) % 3 === 0) tile.classList.add("game-bottom-tile");
+          if ((j + 1) % 3 === 0) tile.classList.add("game-right-tile");
+        }
+      }
+
+      resetMistakes();
+      initGameFunction(); // re-freezes solution
       resetTimer();
       startTimer();
-      initGameFunction();
-resetMistakes();
-
-
     };
   });
+
 
   numberBoard.onclick = (e) => {
     if (e.target.classList.contains("numbers-tile")) {
