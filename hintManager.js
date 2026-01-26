@@ -35,7 +35,7 @@ export const useHint = () => {
 
   const solution = getGameBoard();
   const [r, c] = tile.id.split("-").map((n) => n - 1);
-
+  tile.classList.remove("wrong-ans", "wrong-active-ans");
   tile.textContent = solution[r][c];
 
   // remove selection + highlight state

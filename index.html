@@ -1,37 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sudoku</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
- <div class="title">SUDOKU</div>
-<div class="timer" id="timer">00:00</div>
-<div class="mistakes" id="mistakes">Mistakes: 0 / 3</div>
+  <body>
+    <div class="title">SUDOKU</div>
+    <div class="timer" id="timer">00:00</div>
+    <div class="mistakes" id="mistakes">Mistakes: 0 / 3</div>
 
+    <div class="game-container">
+      <div class="sudoku-grid">
+        <div class="board" role="grid"></div>
+        <div class="numbers" role="group" aria-label="Number selection"></div>
+      </div>
 
-
-  <div class="game-container">
-    <div class="sudoku-grid">
-      <div class="board" role="grid"></div>
-      <div class="numbers" role="group" aria-label="Number selection"></div>
+      <div class="game-options">
+        <button class="new-game-btn">New Game</button>
+        <button class="restart-same-game">Restart Game</button>
+        <button class="hint-btn">Hint (3)</button>
+        <button class="delete-btn">Delete</button>
+      </div>
     </div>
 
-    <div class="game-options">
-      <button class="new-game-btn">New Game</button>
-      <button class="restart-same-game">Restart Game</button>
-      <button class="hint-btn">Hint (3)</button>
+    <div class="game-done" style="display: none">
+      <h1>Congratulations 🎉</h1>
+      <h2>You completed the Sudoku board</h2>
     </div>
-  </div>
 
-  <div class="game-done" style="display: none;">
-    <h1>Congratulations 🎉</h1>
-    <h2>You completed the Sudoku board</h2>
-  </div>
-
-  <script src="script.js" type="module"></script>
-</body>
+    <script src="script.js" type="module"></script>
+  </body>
 </html>

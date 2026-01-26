@@ -4,7 +4,7 @@ import { getUserBoard, setUserBoard } from "./localStorage.js";
 
 /* ===== STATE ===== */
 let selectedTile = null;
-let solution = null;              // frozen solution
+let solution = null; // frozen solution
 let mistakes = 0;
 
 const MAX_MISTAKES = 3;
@@ -18,7 +18,7 @@ export const initGameFunction = () => {
   updateMistakesUI();
 
   // clear per-cell mistake flags
-  document.querySelectorAll(".game-board-tile").forEach(t => {
+  document.querySelectorAll(".game-board-tile").forEach((t) => {
     t.removeAttribute("data-mistake");
   });
 };
@@ -31,31 +31,31 @@ const updateMistakesUI = () => {
 };
 
 const lockBoard = () => {
-  document.querySelectorAll(".game-board-tile").forEach(tile => {
+  document.querySelectorAll(".game-board-tile").forEach((tile) => {
     tile.classList.add("user-input-correct-ans");
   });
 };
 
 const clearAllHighlights = () => {
-  document.querySelectorAll(".tile").forEach(tile => {
+  document.querySelectorAll(".tile").forEach((tile) => {
     tile.classList.remove(
       "active",
       "highlight",
       "same-number",
       "wrong-ans",
-      "wrong-active-ans"
+      "wrong-active-ans",
     );
   });
 };
 
 const highlightRowColBox = (row, col) => {
-  document.querySelectorAll(".game-board-tile").forEach(tile => {
-    const [r, c] = tile.id.split("-").map(n => n - 1);
+  document.querySelectorAll(".game-board-tile").forEach((tile) => {
+    const [r, c] = tile.id.split("-").map((n) => n - 1);
     if (
       r === row ||
       c === col ||
       (Math.floor(r / 3) === Math.floor(row / 3) &&
-       Math.floor(c / 3) === Math.floor(col / 3))
+        Math.floor(c / 3) === Math.floor(col / 3))
     ) {
       tile.classList.add("highlight");
     }
@@ -64,7 +64,7 @@ const highlightRowColBox = (row, col) => {
 
 const highlightSameNumber = (value) => {
   if (!value) return;
-  document.querySelectorAll(".game-board-tile").forEach(tile => {
+  document.querySelectorAll(".game-board-tile").forEach((tile) => {
     if (tile.textContent === value) tile.classList.add("same-number");
   });
 };
@@ -72,19 +72,26 @@ const highlightSameNumber = (value) => {
 /* ===== TILE CLICK ===== */
 export const gameTileClicked = (id) => {
   const tile = document.getElementById(id);
+
+  const deleteBtn = document.querySelector(".delete-btn");
+  if (deleteBtn) {
+    deleteBtn.disabled = tile.classList.contains("fixed");
+  }
+
   if (!tile) return;
 
   if (
     tile.classList.contains("fixed") ||
     tile.classList.contains("hint") ||
     tile.classList.contains("user-input-correct-ans")
-  ) return;
+  )
+    return;
 
   clearAllHighlights();
   tile.classList.add("active");
   selectedTile = tile;
 
-  const [r, c] = id.split("-").map(n => n - 1);
+  const [r, c] = id.split("-").map((n) => n - 1);
   highlightRowColBox(r, c);
   highlightSameNumber(tile.textContent);
 };
@@ -92,11 +99,11 @@ export const gameTileClicked = (id) => {
 /* ===== NUMBER CLICK (FINAL, BULLETPROOF) ===== */
 export const numberTileClicked = (num) => {
   if (!selectedTile || !solution) return;
-  console.log(selectedTile)
-  console.log(solution)
+  console.log(selectedTile);
+  console.log(solution);
 
   const value = Number(num);
-  const [r, c] = selectedTile.id.split("-").map(n => n - 1);
+  const [r, c] = selectedTile.id.split("-").map((n) => n - 1);
 
   // remove error visuals first
   selectedTile.classList.remove("wrong-ans", "wrong-active-ans");
@@ -113,7 +120,7 @@ export const numberTileClicked = (num) => {
     return;
   }
 
-  console.log("HELLLOOOO WORLLDDDDDD")
+  console.log("HELLLOOOO WORLLDDDDDD");
 
   // ❌ WRONG — ONLY PLACE mistakes can increment
   selectedTile.textContent = value;
@@ -137,7 +144,11 @@ export const giveHint = () => {
   for (let i = 0; i < 9; i++) {
     for (let j = 0; j < 9; j++) {
       const tile = document.getElementById(`${i + 1}-${j + 1}`);
-      if (tile && tile.textContent === "" && !tile.classList.contains("fixed")) {
+      if (
+        tile &&
+        tile.textContent === "" &&
+        !tile.classList.contains("fixed")
+      ) {
         tile.textContent = solution[i][j];
         tile.classList.add("hint", "fixed");
         return;
@@ -150,18 +161,18 @@ export const giveHint = () => {
 export const resetMistakes = () => {
   mistakes = 0;
   updateMistakesUI();
-  document.querySelectorAll(".game-board-tile").forEach(t =>
-    t.removeAttribute("data-mistake")
-  );
+  document
+    .querySelectorAll(".game-board-tile")
+    .forEach((t) => t.removeAttribute("data-mistake"));
 };
 
 export const clearSelectedCell = () => {
   if (!selectedTile) return;
   if (selectedTile.classList.contains("fixed")) return;
 
-  const [r, c] = selectedTile.id.split("-").map(n => n - 1);
+  const [r, c] = selectedTile.id.split("-").map((n) => n - 1);
   const userBoard = getUserBoard();
-  
+
   selectedTile.textContent = "";
   selectedTile.classList.remove("wrong-ans", "wrong-active-ans");
 
@@ -169,4 +180,4 @@ export const clearSelectedCell = () => {
   setUserBoard(userBoard);
 };
 
-  export const getSelectedTile = () => selectedTile;
+export const getSelectedTile = () => selectedTile;

@@ -17,6 +17,7 @@ const addEventListeners = () => {
   const numberBoard = document.querySelector(".numbers");
   const sudokuBoard = document.querySelector(".board");
   const hintBtn = document.querySelector(".hint-btn");
+  const deleteBtn = document.querySelector(".delete-btn");
 
   newGameBtns.forEach((btn) => {
     btn.onclick = () => {
@@ -125,6 +126,12 @@ const addEventListeners = () => {
       return;
     }
   });
+
+  if (deleteBtn) {
+    deleteBtn.onclick = () => {
+      clearSelectedCell();
+    };
+  }
 };
 
 const moveSelectionSkippingDisabled = (startTile, dr, dc) => {
