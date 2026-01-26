@@ -26,7 +26,12 @@ export const useHint = () => {
     return;
   }
 
-  if (tile.classList.contains("fixed") || tile.textContent !== "") return;  
+  if (
+    tile.classList.contains("fixed") ||
+    tile.classList.contains("hint") ||
+    tile.classList.contains("user-input-correct-ans")
+  )
+    return;
 
   const solution = getGameBoard();
   const [r, c] = tile.id.split("-").map((n) => n - 1);
@@ -36,7 +41,7 @@ export const useHint = () => {
   // remove selection + highlight state
   tile.classList.remove("active", "wrong-ans", "wrong-active-ans");
 
-  document.querySelectorAll(".tile").forEach(t => {
+  document.querySelectorAll(".tile").forEach((t) => {
     t.classList.remove("highlight", "same-number");
   });
 
@@ -45,5 +50,4 @@ export const useHint = () => {
 
   hintsUsed++;
   updateHintUI();
-
 };
