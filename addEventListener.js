@@ -5,7 +5,7 @@ import {
   getSelectedTile,
   gameTileClicked,
   numberTileClicked,
-  clearSelectedCell
+  clearSelectedCell,
 } from "./gameFunction.js";
 import { resetTimer, startTimer } from "./timer.js";
 import { getGameFromLocalStorage, getUserBoard } from "./localStorage.js";
@@ -85,21 +85,71 @@ const addEventListeners = () => {
     const tile = getSelectedTile();
     if (!tile) return;
 
+    // ----- ARROW NAVIGATION -----
+    switch (e.key) {
+      case "ArrowUp":
+        e.preventDefault();
+        moveSelectionSkippingDisabled(tile, -1, 0);
+        return;
+
+      case "ArrowDown":
+        e.preventDefault();
+        moveSelectionSkippingDisabled(tile, 1, 0);
+        return;
+
+      case "ArrowLeft":
+        e.preventDefault();
+        moveSelectionSkippingDisabled(tile, 0, -1);
+        return;
+
+      case "ArrowRight":
+        e.preventDefault();
+        moveSelectionSkippingDisabled(tile, 0, 1);
+        return;
+    }
+
     // ignore input on fixed / hint cells
     if (tile.classList.contains("fixed")) return;
 
     const key = e.key;
 
-    // numbers 1–9
+    // ----- NUMBER INPUT -----
     if (key >= "1" && key <= "9") {
       numberTileClicked(Number(key));
+      return;
     }
 
-    // clear cell
+    // ----- DELETE / CLEAR -----
     if (key === "Backspace" || key === "Delete" || key === "0") {
       clearSelectedCell();
+      return;
     }
   });
+};
+
+const moveSelectionSkippingDisabled = (startTile, dr, dc) => {
+  if (!startTile) return;
+
+  let [r, c] = startTile.id.split("-").map((n) => n - 1);
+
+  let nr = r + dr;
+  let nc = c + dc;
+
+  while (nr >= 0 && nr < 9 && nc >= 0 && nc < 9) {
+    const candidate = document.getElementById(`${nr + 1}-${nc + 1}`);
+
+    if (
+      candidate &&
+      !candidate.classList.contains("fixed") &&
+      !candidate.classList.contains("hint")
+    ) {
+      candidate.click(); // reuse existing selection logic
+      return;
+    }
+
+    nr += dr;
+    nc += dc;
+  }
 };
 
 export default addEventListeners;
