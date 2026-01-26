@@ -163,17 +163,26 @@ body {
   background: #e0e7ff;
 }
 
-/* ---------- SAME NUMBER HIGHLIGHT ---------- */
+/* ---------- SAME NUMBER HIGHLIGHT (DARKER BLUE, CLEAR SEPARATION) ---------- */
 .tile.same-number {
-  background: #fde68a;
-  color: #92400e;
+  background: #bfdbfe;           /* darker than row highlight */
+  color: #1e40af !important;     /* strong blue text */
   font-weight: 700;
 }
 
-/* ---------- WRONG ANSWER ---------- */
+/* ---------- WRONG ANSWER (ALWAYS WINS) ---------- */
+/* ---------- WRONG ANSWER (PERSISTENT) ---------- */
 .tile.wrong-ans {
   background: #fecaca;
-  color: #7f1d1d;
+  color: red !important; /* force red even when deselected */
+}
+
+.tile.wrong-active-ans {
+  outline: 2px solid #dc2626;
+}
+
+.tile.wrong-ans:not(.active):not(.same-number) {
+  opacity: 0.85;
 }
 
 .tile.wrong-active-ans {

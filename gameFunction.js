@@ -37,16 +37,16 @@ const lockBoard = () => {
 };
 
 const clearAllHighlights = () => {
-  document.querySelectorAll(".tile").forEach((tile) => {
+  document.querySelectorAll(".tile").forEach(tile => {
     tile.classList.remove(
       "active",
       "highlight",
       "same-number",
-      "wrong-ans",
-      "wrong-active-ans",
+      "wrong-active-ans"
     );
   });
 };
+
 
 const highlightRowColBox = (row, col) => {
   document.querySelectorAll(".game-board-tile").forEach((tile) => {
@@ -79,13 +79,6 @@ export const gameTileClicked = (id) => {
   }
 
   if (!tile) return;
-
-  if (
-    tile.classList.contains("fixed") ||
-    tile.classList.contains("hint") ||
-    tile.classList.contains("user-input-correct-ans")
-  )
-    return;
 
   clearAllHighlights();
   tile.classList.add("active");
