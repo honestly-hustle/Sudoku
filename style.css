@@ -45,37 +45,43 @@ body {
   display: grid;
   grid-template-columns: repeat(9, var(--cell-size));
   grid-template-rows: repeat(9, var(--cell-size));
-  background: #111827;
-  border: 4px solid #e5e7eb;
+  background: #0f172a;
+  border-radius: 16px;
+  border: 3px solid #e5e7eb;
+  padding: 0; /* IMPORTANT: no inner gaps */
+  overflow: hidden; /* clip inner grid cleanly */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- CELL ---------- */
 .tile {
   width: var(--cell-size);
   height: var(--cell-size);
-  background: #f9fafb;
-  color: #111827;
+  background: #f8fafc;
+  color: #020617;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 600;
+  border-radius: 0; /* IMPORTANT: no rounding inside grid */
   border: 1px solid #c7d2fe;
   cursor: pointer;
   user-select: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.tile:hover {
+.tile:not(.fixed):not(.wrong-ans):not(.hint):hover {
   background: #e0e7ff;
 }
 
-/* ---------- 3x3 GRID LINES ---------- */
+/* ---------- 3x3 GRID BOXES (SOLID, NO GAPS) ---------- */
 .game-right-tile {
-  border-right: 3px solid #111827 !important;
+  border-right: 3px solid #020617 !important;
 }
 
 .game-bottom-tile {
-  border-bottom: 3px solid #111827 !important;
+  border-bottom: 3px solid #020617 !important;
 }
 
 /* ---------- FIXED CELLS ---------- */
@@ -86,15 +92,62 @@ body {
   cursor: not-allowed;
 }
 
-.tile.fixed:hover {
-  background: #e5e7eb;
+/* ---------- ACTIVE CELL ---------- */
+.tile.active {
+  background: #a5b4fc !important;
+  outline: 2px solid #6366f1;
+  z-index: 2;
+}
+
+/* ---------- ROW + COLUMN HIGHLIGHT ---------- */
+.tile.highlight {
+  background: #eef2ff;
+}
+
+/* ---------- SAME NUMBER HIGHLIGHT ---------- */
+.tile.same-number {
+  background: #c7d2fe;
+  color: #1e3a8a !important;
+  font-weight: 700;
+}
+
+/* ---------- WRONG ANSWER ---------- */
+.tile.wrong-ans {
+  background: #fee2e2;
+  color: #991b1b !important;
+}
+
+.tile.wrong-active-ans {
+  outline: 2px solid #dc2626;
+}
+
+.tile.wrong-ans.same-number {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+/* ---------- CORRECT USER INPUT ---------- */
+.tile.user-input-correct-ans {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+/* ---------- HINT ---------- */
+.tile.hint {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  color: white !important;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  cursor: not-allowed;
 }
 
 /* ---------- NUMBER BOARD ---------- */
 .numbers {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
-  gap: 6px;
+  gap: 8px;
 }
 
 .numbers-tile {
@@ -102,8 +155,8 @@ body {
   height: 44px;
   background: #1f2933;
   color: #e5e7eb;
-  border-radius: 10px;
-  font-size: 1.15rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -131,16 +184,16 @@ body {
   color: white;
   border: none;
   padding: 12px 18px;
-  border-radius: 12px;
-  font-size: 1rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .game-options button:hover {
-  background: #4f46e5;
   transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35);
 }
 
 .hint-btn {
@@ -151,91 +204,11 @@ body {
   background: #16a34a;
 }
 
-/* ---------- ACTIVE CELL ---------- */
-.tile.active {
-  background: #a5b4fc;
-  outline: 2px solid #6366f1;
-  color: #111827;
-}
-
-/* ---------- ROW + COLUMN HIGHLIGHT ---------- */
-.tile.highlight {
-  background: #e0e7ff;
-}
-
-/* ---------- SAME NUMBER HIGHLIGHT (DARKER BLUE, CLEAR SEPARATION) ---------- */
-.tile.same-number {
-  background: #bfdbfe;           /* darker than row highlight */
-  color: #1e40af !important;     /* strong blue text */
-  font-weight: 700;
-}
-
-/* ---------- WRONG ANSWER (ALWAYS WINS) ---------- */
-/* ---------- WRONG ANSWER (PERSISTENT) ---------- */
-.tile.wrong-ans {
-  background: #fecaca;
-  color: red !important; /* force red even when deselected */
-}
-
-.tile.wrong-active-ans {
-  outline: 2px solid #dc2626;
-}
-
-.tile.wrong-ans:not(.active):not(.same-number) {
-  opacity: 0.85;
-}
-
-.tile.wrong-active-ans {
-  outline: 2px solid #dc2626;
-}
-
-/* ---------- CORRECT USER INPUT ---------- */
-.tile.user-input-correct-ans {
-  background: #dcfce7;
-  color: #166534;
-  font-weight: 700;
+.hint-btn:disabled {
+  background-color: #9ca3af;
+  color: #374151;
   cursor: not-allowed;
-}
-
-.tile.user-input-correct-ans:hover {
-  background: #dcfce7;
-}
-
-/* ---------- HINT ---------- */
-.tile.hint {
-  background: #22c55e !important;
-  color: white !important;
-  font-weight: 800;
-  box-shadow: inset 0 0 0 2px #16a34a;
-  cursor: not-allowed;
-}
-
-/* ---------- MOBILE ---------- */
-@media (max-width: 600px) {
-  .board {
-    --cell-size: 36px;
-  }
-
-  .tile {
-    font-size: 1rem;
-  }
-
-  .numbers-tile {
-    width: 34px;
-    height: 34px;
-    font-size: 0.95rem;
-  }
-}
-
-/* Row + column highlight */
-.tile.highlight {
-  background: #e0e7ff;
-}
-
-/* Selected cell stronger */
-.tile.active {
-  background: #a5b4fc !important;
-  outline: 2px solid #6366f1;
+  opacity: 0.6;
 }
 
 /* ---------- TIMER ---------- */
@@ -256,11 +229,48 @@ body {
   letter-spacing: 0.05em;
 }
 
-.hint-btn:disabled {
-  background-color: #999;
-  color: #444;
-  cursor: not-allowed;
-  opacity: 0.6;
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .game-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .board {
+    --cell-size: 38px;
+  }
+
+  .tile {
+    font-size: 1rem;
+  }
+
+  .numbers {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .numbers-tile {
+    width: 100%;
+    height: 44px;
+    font-size: 1.05rem;
+  }
+
+  .game-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .game-options button {
+    flex: 1 1 45%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
 }
-
-
